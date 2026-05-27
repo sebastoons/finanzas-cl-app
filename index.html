@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#080c14">
+  <meta name="theme-color" content="#f0f4f8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="FinanzasCL">
@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Quantico:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>(function(){var t=localStorage.getItem('finanzas-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
   <div id="app">
@@ -21,10 +22,13 @@
         <span class="brand-glyph">◈</span>
         <span class="brand-name">FinanzasCL</span>
       </div>
-      <div class="month-nav">
-        <button id="prev-month" class="mnav-btn" aria-label="Mes anterior">&#8249;</button>
-        <span id="current-month-label" class="month-label"></span>
-        <button id="next-month" class="mnav-btn" aria-label="Mes siguiente">&#8250;</button>
+      <div class="header-right">
+        <div class="month-nav">
+          <button id="prev-month" class="mnav-btn" aria-label="Mes anterior">&#8249;</button>
+          <span id="current-month-label" class="month-label"></span>
+          <button id="next-month" class="mnav-btn" aria-label="Mes siguiente">&#8250;</button>
+        </div>
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Cambiar tema"></button>
       </div>
     </header>
 

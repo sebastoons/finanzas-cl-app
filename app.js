@@ -2,6 +2,34 @@
    FINANZAS CL — App Logic
    ============================================================ */
 
+// ---- THEME ----
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+const ThemeManager = {
+  init() {
+    const saved = localStorage.getItem('finanzas-theme') || 'light';
+    this._apply(saved, false);
+    document.getElementById('theme-toggle').addEventListener('click', () => this.toggle());
+  },
+  toggle() {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    this._apply(current === 'dark' ? 'light' : 'dark', true);
+  },
+  _apply(theme, rerender) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('finanzas-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = theme === 'dark' ? '#080c14' : '#f0f4f8';
+    const btn = document.getElementById('theme-toggle');
+    if (btn) btn.innerHTML = theme === 'dark'
+      ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    if (rerender) render();
+  }
+};
+
 // ---- CONSTANTS ----
 const CATEGORIAS_INGRESO = {
   empresa1: { label: 'Empresa 1',    color: '#00d4ff', icon: '🏢' },
@@ -207,7 +235,7 @@ function initDashChart() {
     },
     options: {
       responsive: true, maintainAspectRatio: true,
-      plugins: { legend: { position: 'bottom', labels: { color: '#5a7a9a', font: { family: 'Quantico', size: 11 }, boxWidth: 12 } } }
+      plugins: { legend: { position: 'bottom', labels: { color: cssVar('--text-muted'), font: { family: 'Quantico', size: 11 }, boxWidth: 12 } } }
     }
   });
 }
@@ -475,12 +503,12 @@ function initProyChart() {
     options: {
       responsive: true, maintainAspectRatio: true,
       plugins: {
-        legend: { labels: { color: '#5a7a9a', font: { family: 'Quantico', size: 11 }, boxWidth: 12 } },
+        legend: { labels: { color: cssVar('--text-muted'), font: { family: 'Quantico', size: 11 }, boxWidth: 12 } },
         tooltip: { callbacks: { label: ctx => ` ${formatCLP(ctx.raw)}` } }
       },
       scales: {
-        x: { ticks: { color: '#5a7a9a', font: { size: 11 } }, grid: { color: '#1d2d44' } },
-        y: { ticks: { color: '#5a7a9a', font: { size: 10 }, callback: v => '$' + (v >= 1000000 ? (v/1000000).toFixed(1) + 'M' : (v/1000).toFixed(0) + 'k') }, grid: { color: '#1d2d44' } }
+        x: { ticks: { color: cssVar('--text-muted'), font: { size: 11 } }, grid: { color: cssVar('--border') } },
+        y: { ticks: { color: cssVar('--text-muted'), font: { size: 10 }, callback: v => '$' + (v >= 1000000 ? (v/1000000).toFixed(1) + 'M' : (v/1000).toFixed(0) + 'k') }, grid: { color: cssVar('--border') } }
       }
     }
   });
@@ -682,6 +710,7 @@ function render() {
 
 // ---- INIT ----
 document.addEventListener('DOMContentLoaded', () => {
+  ThemeManager.init();
   document.getElementById('prev-month').addEventListener('click', () => shiftMonth(-1));
   document.getElementById('next-month').addEventListener('click', () => shiftMonth(1));
   document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => navigate(b.dataset.view)));
