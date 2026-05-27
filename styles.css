@@ -1,9 +1,36 @@
 /* ============================================================
    FINANZAS CL - Styles
-   Dark "Liquid Metal" theme
+   Light / Dark theme support
    ============================================================ */
 
+/* Light theme (default) */
 :root {
+  --bg:        #f0f4f8;
+  --bg-card:   #ffffff;
+  --bg-input:  #e8eef4;
+  --border:    #c8d8e8;
+  --border-hi: #a0b8cc;
+  --text:      #1a2d3d;
+  --text-muted:#4a6278;
+  --text-dim:  #8aabbf;
+  --cyan:      #0088bb;
+  --cyan-dim:  #ddf0f8;
+  --green:     #00875a;
+  --green-dim: #e0f7ee;
+  --red:       #c0392b;
+  --red-dim:   #fde8e8;
+  --yellow:    #c97a10;
+  --purple:    #7d3c98;
+  --header-h:  60px;
+  --nav-h:     64px;
+  --radius:    12px;
+  --radius-sm: 8px;
+  --font-title:'Russo One', sans-serif;
+  --font-body: 'Quantico', monospace;
+}
+
+/* Dark theme */
+html[data-theme="dark"] {
   --bg:        #080c14;
   --bg-card:   #0f1623;
   --bg-input:  #0d1520;
@@ -20,12 +47,6 @@
   --red-dim:   #2a0a0a;
   --yellow:    #ffd740;
   --purple:    #ce93d8;
-  --header-h:  60px;
-  --nav-h:     64px;
-  --radius:    12px;
-  --radius-sm: 8px;
-  --font-title:'Russo One', sans-serif;
-  --font-body: 'Quantico', monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -212,15 +233,29 @@ body {
   position: relative;
   overflow: hidden;
   border: 1px solid var(--border);
-  background: linear-gradient(135deg, var(--bg-card) 0%, #0d1a2a 100%);
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-input) 100%);
 }
 
 .balance-hero.positive {
+  border-color: #00875a33;
+  background: linear-gradient(135deg, var(--green-dim) 0%, var(--bg-card) 100%);
+}
+
+.balance-hero.negative {
+  border-color: #c0392b33;
+  background: linear-gradient(135deg, var(--red-dim) 0%, var(--bg-card) 100%);
+}
+
+html[data-theme="dark"] .balance-hero {
+  background: linear-gradient(135deg, var(--bg-card) 0%, #0d1a2a 100%);
+}
+
+html[data-theme="dark"] .balance-hero.positive {
   border-color: #00e67633;
   background: linear-gradient(135deg, #0a1c14 0%, #0a1620 100%);
 }
 
-.balance-hero.negative {
+html[data-theme="dark"] .balance-hero.negative {
   border-color: #ff525233;
   background: linear-gradient(135deg, #1c0a0a 0%, #100a14 100%);
 }
@@ -252,8 +287,11 @@ body {
   margin-bottom: 6px;
 }
 
-.balance-hero.positive .balance-amount { color: var(--green); text-shadow: 0 0 20px #00e67650; }
-.balance-hero.negative .balance-amount { color: var(--red); text-shadow: 0 0 20px #ff525250; }
+.balance-hero.positive .balance-amount { color: var(--green); text-shadow: none; }
+.balance-hero.negative .balance-amount { color: var(--red); text-shadow: none; }
+
+html[data-theme="dark"] .balance-hero.positive .balance-amount { text-shadow: 0 0 20px #00e67650; }
+html[data-theme="dark"] .balance-hero.negative .balance-amount { text-shadow: 0 0 20px #ff525250; }
 
 .balance-sub {
   font-size: 12px;
@@ -366,6 +404,11 @@ body {
 }
 
 .upcoming-item.urgent {
+  border-color: #c0392b50;
+  background: linear-gradient(90deg, var(--red-dim), var(--bg-card));
+}
+
+html[data-theme="dark"] .upcoming-item.urgent {
   border-color: #ff525250;
   background: linear-gradient(90deg, #2a0a0a, var(--bg-card));
 }
@@ -439,26 +482,30 @@ body {
 .income-btn {
   background: var(--green-dim);
   color: var(--green);
-  border: 1px solid #00e67633;
+  border: 1px solid #00875a33;
 }
 
-.income-btn:active { background: #0a3a20; }
+.income-btn:active { filter: brightness(0.88); }
 
 .expense-btn {
   background: var(--red-dim);
   color: var(--red);
-  border: 1px solid #ff525233;
+  border: 1px solid #c0392b33;
 }
 
-.expense-btn:active { background: #3a1010; }
+.expense-btn:active { filter: brightness(0.88); }
 
 .template-btn {
   background: var(--cyan-dim);
   color: var(--cyan);
-  border: 1px solid #00d4ff33;
+  border: 1px solid #0088bb33;
 }
 
-.template-btn:active { background: #0a2030; }
+.template-btn:active { filter: brightness(0.88); }
+
+html[data-theme="dark"] .income-btn   { border-color: #00e67633; }
+html[data-theme="dark"] .expense-btn  { border-color: #ff525233; }
+html[data-theme="dark"] .template-btn { border-color: #00d4ff33; }
 
 /* ---- VIEW HEADER ---- */
 .view-header {
@@ -488,7 +535,7 @@ body {
   height: 40px;
   border-radius: 50%;
   background: var(--cyan);
-  color: var(--bg);
+  color: #fff;
   border: none;
   font-size: 22px;
   cursor: pointer;
@@ -497,10 +544,12 @@ body {
   justify-content: center;
   line-height: 1;
   font-family: var(--font-title);
-  box-shadow: 0 0 16px #00d4ff40;
+  box-shadow: 0 0 12px #0088bb35;
   transition: all .15s;
   flex-shrink: 0;
 }
+
+html[data-theme="dark"] .btn-add { box-shadow: 0 0 16px #00d4ff40; color: var(--bg); }
 
 .btn-add:active { transform: scale(.92); }
 
@@ -734,7 +783,7 @@ body {
 }
 
 .table-header {
-  background: #0d1a2a;
+  background: var(--bg-input);
   color: var(--text-muted);
   font-family: var(--font-title);
   font-size: 10px;
@@ -927,14 +976,16 @@ body {
   border-radius: var(--radius-sm);
   border: none;
   background: var(--cyan);
-  color: var(--bg);
+  color: #fff;
   cursor: pointer;
   font-family: var(--font-title);
   font-size: 12px;
   letter-spacing: 0.5px;
   transition: all .15s;
-  box-shadow: 0 0 16px #00d4ff30;
+  box-shadow: 0 0 12px #0088bb28;
 }
+
+html[data-theme="dark"] .btn-save { box-shadow: 0 0 16px #00d4ff30; color: var(--bg); }
 
 .btn-save:active { transform: scale(.97); }
 
@@ -942,6 +993,42 @@ body {
 #main-content::-webkit-scrollbar { width: 3px; }
 #main-content::-webkit-scrollbar-track { background: transparent; }
 #main-content::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 2px; }
+
+/* ---- THEME TOGGLE ---- */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all .15s;
+  padding: 0;
+}
+
+.theme-toggle-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.theme-toggle-btn:active { transform: scale(.92); }
 
 /* ---- RESPONSIVE DESKTOP ---- */
 @media (min-width: 540px) {
